@@ -1,0 +1,401 @@
+/* --- Global Reset & Variables --- */
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --danger: #dc3545;
+    --danger-dark: #c82333;
+    --success: #28a745;
+    --success-dark: #218838;
+    --light-bg: #f9f9fb;
+    --card-bg: #fff;
+    --text-color: #333;
+    --border-radius: 10px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- General body and container styles --- */
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #f0f4f8, #e8eff5);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 25px 35px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Titles --- */
+h1, h2 {
+    color: var(--text-color);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+/* --- Buttons --- */
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.button {
+    padding: 12px 22px;
+    color: #fff;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.primary-btn {
+    background-color: var(--primary);
+    flex-grow: 1;
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.danger-btn {
+    background-color: var(--danger);
+}
+
+.danger-btn:hover {
+    background-color: var(--danger-dark);
+    transform: translateY(-2px);
+}
+
+/* --- Balance Display --- */
+.global-balance {
+    text-align: center;
+    font-size: 1.6em;
+    font-weight: bold;
+    margin: 25px 0;
+    padding: 18px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.deficit-color {
+    color: var(--danger);
+    background-color: #fde2e6;
+}
+
+.credit-color {
+    color: var(--success);
+    background-color: #d9f5e1;
+}
+
+/* --- Forms --- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 22px;
+    border: 1px solid #e2e2e2;
+    border-radius: var(--border-radius);
+    background-color: var(--light-bg);
+    transition: var(--transition);
+}
+
+form:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+label {
+    font-weight: 600;
+    color: #444;
+}
+
+input[type="number"],
+input[type="text"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+input:focus, select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+}
+
+/* --- Messages --- */
+.success-message,
+.error-message {
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.success-message {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+}
+
+.error-message {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+}
+
+/* --- Tables --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+th, td {
+    border: 1px solid #eee;
+    padding: 14px;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+th {
+    background-color: #f5f7fa;
+    font-weight: 600;
+    color: #555;
+}
+
+tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+tr:hover {
+    background-color: #f1f7ff;
+}
+
+/* --- Stock Badges --- */
+.badge {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.2em;
+    color: #fff;
+    text-align: center;
+    min-width: 60px;
+}
+
+.badge-stock {
+    background: var(--success);
+    box-shadow: 0 0 10px rgba(40, 167, 69, 0.6);
+}
+
+.badge-low {
+    background: var(--danger);
+    box-shadow: 0 0 10px rgba(220, 53, 69, 0.6);
+}
+
+/* --- Responsive --- */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    h1, h2 {
+        font-size: 1.4em;
+    }
+
+    .button-container {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .primary-btn {
+        margin-right: 0;
+    }
+
+    /* Responsive stock as cards */
+    .collapsible-table, .collapsible-table thead, .collapsible-table tbody, .collapsible-table th, .collapsible-table td, .collapsible-table tr {
+        display: block;
+    }
+
+    .collapsible-table tr {
+        border: 1px solid #eee;
+        border-radius: var(--border-radius);
+        margin-bottom: 1.2rem;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        background: #fff;
+        padding: 12px;
+    }
+
+    .collapsible-table td {
+        border: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+    }
+
+    .collapsible-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #555;
+    }
+
+    .collapsible-table form {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .collapsible-table input[type="number"] {
+        width: 100%;
+    }
+
+    .collapsible-table button {
+        width: 100%;
+    }
+}
+
+/* Align right helper */
+.bouton-droite {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+/* alert stock */
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    animation: fadeIn 0.5s ease;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Quantité Box Styles --- */
+.quantite-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    border-radius: 8px;
+    color: #fff;
+    min-width: 50px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Tailles disponibles */
+.quantite-box-small {
+    font-size: 1em;
+    padding: 6px 10px;
+}
+
+.quantite-box-medium {
+    font-size: 1.3em;
+    padding: 8px 12px;
+}
+
+.quantite-box-large {
+    font-size: 1.6em;
+    padding: 12px 16px;
+}
+
+/* Couleurs */
+.quantite-ok {
+    background: linear-gradient(135deg, #28a745, #218838);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.5);
+}
+
+.quantite-low {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.5);
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+.history-table th, .history-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+.history-table th {
+    background-color: #f2f2f2;
+}
+.history-table tr.ajout {
+    background-color: #e6ffe6;
+}
+.history-table tr.retrait {
+    background-color: #ffe6e6;
+}
+details summary {
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.history-table th, .history-table td {
+    border: 1px solid #ddd;
+    padding: 4px 8px; /* Réduit le padding vertical à 4px, garde 8px horizontal */
+    /* ou si vous voulez un padding uniforme encore plus petit: */
+    /* padding: 5px; */ 
+    text-align: left;
+    vertical-align: middle; /* Ajouté pour centrer verticalement le contenu si besoin */
+}
+
+/* Vous pouvez aussi cibler spécifiquement les boutons pour réduire leur taille si nécessaire */
+.history-table .button.danger-btn {
+    padding: 4px 8px; /* Exemple: plus petit padding pour les boutons */
+    font-size: 0.8em; /* Plus petite police si nécessaire */
+}
