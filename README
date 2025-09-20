@@ -1,0 +1,31 @@
+Description
+
+Le site Rongeurs est une application web permettant la gestion / le suivi des rongeurs. Il s'agit d’un site avec connexion, accès sécurisé. Créé 100% avec IA ( gemini et chatgpt ).
+
+Fonctionnalités
+Voici les fonctionnalités prévues / déjà implémentées :
+Page de connexion / authentification (nom d’utilisateur + mot de passe).
+Tableaux de bord / aperçu des données (ex : nombre de rongeurs, statistiques, etc.).
+Gestion des données des rongeurs (ajout, modification, suppression, consultation).
+Interface utilisateur responsive / conviviale.
+
+
+Usage :
+Ajouter / modifier / supprimer les rongeurs via le panneau d’administration.
+Ajout de ventes
+Ajout de crédits
+Ajout de clients
+Consulter les statistiques ou rapports éventuels.
+
+Technologies utilisées: 
+PHP pour la partie backend
+MySQL (ou autre) pour la base de données
+HTML / CSS / JavaScript pour le frontend
+
+Sécurité & gestion des accès :
+Authentification via nom d’utilisateur + mot de passe.
+« Se souvenir de moi » pour les sessions persistantes.
+Hashage des mots de passe (bcrypt / password_hash).
+Protection contre les injections SQL, CSRF, etc.
+
+
